@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f5ee">
+  <title>junfoot · 个人导航</title>
+  <meta name="description" content="junfoot 的个人主页，前往学术主页或打开 junfoot 的工具箱。">
+  <link rel="canonical" href="https://junfoot.github.io/">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='10' fill='%23173935'/%3E%3Ccircle cx='24' cy='10' r='4' fill='%23efb554'/%3E%3Cpath d='M19 17h8l-4 11q-3 10-13 6v-4q5 3 7-3l3-8h-2' fill='ivory'/%3E%3C/svg%3E">
+  <style>
+    *{box-sizing:border-box}
+    html{background:#f7f5ee;color:#183d38;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif}
+    body{margin:0;min-height:100vh;min-height:100svh;display:grid;place-items:center;
+      background:radial-gradient(ellipse at 50% 36%,#fffef9 5%,#faf8f1 66%,#f4f1e8)}
+    main{width:min(1040px,88%);padding:clamp(40px,7vh,96px) 0;text-align:center}
+    h1{margin:0;font-weight:normal}
+    .signature{display:block;position:relative;width:max-content;margin:auto;
+      font:bold italic clamp(62px,6vw,84px)/1 Georgia,"Times New Roman",serif;letter-spacing:-.06em;padding-right:.08em}
+    .signature svg{position:absolute;right:-.345em;top:.055em;width:.45em;height:.45em;fill:#c5763c}
+    .label{display:flex;align-items:center;justify-content:center;gap:16px;margin:19px auto 0;
+      font-size:14px;letter-spacing:.32em;line-height:1.5;font-weight:500;color:#536b62}
+    .label:before,.label:after{content:"";width:39px;height:1px;background:#c6c8b6}
+    .label:before{margin-right:.32em}
+    nav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(20px,2.5vw,32px);
+      margin:clamp(34px,6.8vh,68px) auto 0}
+    a{--ink:#1b4842;--accent:#236255;position:relative;display:block;text-decoration:none;text-align:left;
+      color:var(--ink);background:#fffef9;border-radius:19px;isolation:isolate;overflow:hidden;
+      box-shadow:0 0 0 1px #35371b16,0 3px 5px #37321d05,0 14px 34px -15px #47432a33;
+      transition:transform .25s,box-shadow .25s}
+    a+a{--ink:#553c2b;--accent:#9b5127}
+    .print{overflow:hidden;display:block;aspect-ratio:2;background:#c8dbcc}
+    a+a .print{background:#f6d497}
+    img{width:100%;height:100%;display:block;object-fit:cover;transition:transform .55s cubic-bezier(.22,.61,.36,1)}
+    .caption{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:12px;
+      padding:clamp(23px,2.3vw,31px) clamp(23px,2.6vw,34px) clamp(26px,2.6vw,35px)}
+    strong{display:block;font-size:clamp(22px,2.1vw,28px);font-weight:650;letter-spacing:.015em;line-height:1.36}
+    small{display:block;margin-top:9px;font-size:clamp(14px,1.13vw,16px);line-height:1.6;color:#616a61;letter-spacing:.03em}
+    a+a small{color:#736659}
+    .go{display:grid;place-items:center;border-radius:50%;width:46px;height:46px;color:var(--accent);
+      border:1px solid #b5c9be;transition:color .2s,background .2s,border-color .2s}
+    a+a .go{border-color:#dcc3a9}
+    .go svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round;stroke-width:1.65}
+    a:focus-visible{outline:3px solid var(--accent);outline-offset:6px}
+    a:focus-visible .go,a:active .go{background:var(--accent);border-color:var(--accent);color:white}
+    @media(hover:hover){
+      a:hover{transform:translateY(-5px);box-shadow:0 0 0 1px #35371b16,0 20px 40px -16px #47432a47}
+      a:hover img{transform:scale(1.035)}
+      a:hover .go{background:var(--accent);border-color:var(--accent);color:white}
+    }
+    footer{margin-top:clamp(40px,8.1vh,84px);display:flex;justify-content:center;align-items:center;gap:16px;
+      font:italic 15px/1.4 Georgia,serif;color:#707c70;letter-spacing:.055em}
+    footer:before,footer:after{content:"";height:1px;width:54px;background:#d6d6c6}
+    @media(max-width:820px){
+      main{width:92%}
+      .caption{padding:20px;gap:7px}
+      .go{width:38px;height:38px}
+      small{letter-spacing:0;font-size:13px}
+    }
+    @media(max-width:690px){
+      main{width:min(88%,440px);padding:35px 0 26px}
+      .signature{font-size:54px}
+      .label{font-size:12px;margin-top:12px}
+      nav{grid-template-columns:1fr;gap:21px;margin-top:30px}
+      a{border-radius:15px}
+      .caption{padding:17px 20px 19px}
+      strong{font-size:21px}
+      small{margin-top:4px}
+      footer{margin-top:28px;font-size:14px}
+    }
+    @media(max-width:359px){.caption{padding:15px}.go{width:32px;height:32px}small{font-size:12px}}
+    @media(prefers-reduced-motion:reduce){a,img,.go{transition:none}a:hover,a:hover img{transform:none}}
+  </style>
+</head>
+<body>
+  <main>
+    <h1>
+      <span class="signature" lang="en">junfoot<svg viewBox="0 0 40 40" aria-hidden="true"><path d="M17 2C19 15 19 16 32 18C19 20 19 21 17 34C15 21 15 20 2 18C15 16 15 15 17 2Z"/><circle cx="33" cy="6" r="3"/></svg></span>
+      <span class="label">个人导航</span>
+    </h1>
+    <nav aria-label="个人网站">
+      <a href="/academic/" tabindex="0" aria-labelledby="academic" aria-describedby="academic-info">
+        <span class="print"><img src="/portal/academic.svg" width="800" height="400" alt=""></span>
+        <span class="caption">
+          <span><strong id="academic">学术主页</strong><small id="academic-info">论文、报告、教学与个人简历</small></span>
+          <span class="go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14m-7-7 7 7-7 7"/></svg></span>
+        </span>
+      </a>
+      <a href="/junfoot-tools/" tabindex="0" aria-labelledby="tools" aria-describedby="tools-info">
+        <span class="print"><img src="/portal/tools.svg" width="800" height="400" alt=""></span>
+        <span class="caption">
+          <span><strong id="tools">junfoot 的工具箱</strong><small id="tools-info">阅读、历史地图、调音与身体训练</small></span>
+          <span class="go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14m-7-7 7 7-7 7"/></svg></span>
+        </span>
+      </a>
+    </nav>
+    <footer>junfoot.github.io</footer>
+  </main>
+</body>
+</html>
